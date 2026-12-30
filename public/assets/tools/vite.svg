@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="vg1" x1="4" y1="3" x2="26" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#41D1FF"/><stop offset="100%" stop-color="#BD34FE"/>
+    </linearGradient>
+    <linearGradient id="vg2" x1="14" y1="3" x2="20" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFEA83"/><stop offset="100%" stop-color="#FFA800"/>
+    </linearGradient>
+  </defs>
+  <path d="M29 6.2L16.7 28.1c-.3.6-1.1.6-1.4 0L3 6.2c-.3-.6.2-1.3.9-1.2l12.1 2.2c.1 0 .3 0 .4 0L28.1 5c.7-.1 1.2.6.9 1.2z" fill="url(#vg1)"/>
+  <path d="M22.2 3.2L13 5c-.2 0-.3.2-.3.4l-.6 10.1c0 .2.2.4.4.3l2.6-.6c.2-.1.5.1.4.4l-.8 3.8c-.1.3.2.5.4.4l1.6-.5c.3-.1.5.1.4.4l-1.2 6c-.1.4.4.6.6.2l.2-.3 7.4-14.8c.1-.3-.1-.6-.4-.5l-2.7.5c-.2 0-.4-.2-.3-.4l1.8-6.4c.1-.2-.1-.5-.3-.4z" fill="url(#vg2)"/>
+</svg>

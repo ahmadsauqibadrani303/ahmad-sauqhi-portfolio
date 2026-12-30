@@ -1,0 +1,459 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #090d14;
+    color: #e9eef4;
+    line-height: 1.75;
+    letter-spacing: 0.012em;
+    overflow: hidden;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  code,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Hide default cursor only when custom fine-pointer vinyl cursor is active */
+@media (pointer: fine) {
+  body.has-vinyl-cursor,
+  body.has-vinyl-cursor a,
+  body.has-vinyl-cursor button,
+  body.has-vinyl-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+@keyframes spinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.14;
+  }
+}
+
+@keyframes wordReveal {
+  from {
+    opacity: 0;
+    transform: translateY(115%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+@keyframes fadeSoft {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stageEnterForward {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes stageEnterBackward {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes rippleFade {
+  from {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(3.1);
+    opacity: 0;
+  }
+}
+
+@keyframes rippleHarmonic {
+  from {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0.72;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+@keyframes rhythmNodeFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(0.45) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(calc(var(--tx) * 0.35), calc(var(--ty) * 0.35), 0)
+      scale(1.12) rotate(calc(var(--rot) * 0.4));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate3d(var(--tx), var(--ty), 0) scale(0.75)
+      rotate(var(--rot));
+  }
+}
+
+@keyframes eqBeatPulse {
+  0% {
+    transform: scaleY(0.25);
+    opacity: 0.95;
+  }
+  35% {
+    transform: scaleY(1.35);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.55);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleY(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes eqLoopBar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-word-reveal {
+  animation: wordReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-soft {
+  animation: fadeSoft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stage-enter-forward {
+  animation: stageEnterForward 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stage-enter-backward {
+  animation: stageEnterBackward 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ripple-fade {
+  animation: rippleFade 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-ripple-harmonic {
+  animation: rippleHarmonic 0.92s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+}
+
+.animate-rhythm-node {
+  animation: rhythmNodeFloat 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-eq-burst {
+  animation: eqBeatPulse 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: bottom center;
+}
+
+.animate-eq-loop {
+  animation: eqLoopBar 0.85s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Clean custom subtle scrollbar inside compact single-page viewport panes */
+.stage-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 214, 228, 0.25) transparent;
+}
+
+.stage-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.stage-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.stage-scroll::-webkit-scrollbar-thumb {
+  background: rgba(198, 214, 228, 0.24);
+  border-radius: 9999px;
+}
+
+.stage-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(198, 214, 228, 0.45);
+}
+
+/* Daniel Caesar "NEVER ENOUGH" Mist Atmospheric Backdrop */
+.caesar-backdrop {
+  background:
+    radial-gradient(circle at 82% 88%, rgba(219, 198, 178, 0.52) 0%, rgba(219, 198, 178, 0) 44%),
+    radial-gradient(circle at 22% 18%, rgba(114, 146, 176, 0.92) 0%, rgba(114, 146, 176, 0) 58%),
+    radial-gradient(
+      circle at 65% 42%,
+      rgba(203, 219, 232, 0.85) 0%,
+      rgba(154, 180, 204, 0.45) 52%,
+      rgba(58, 79, 102, 0.95) 100%
+    ),
+    linear-gradient(160deg, #6d8ca8 0%, #9eb7cc 48%, #c7d6e2 78%, #3c4d61 100%);
+}
+
+/* Studio Dusk Backdrop for Works, Field Log, Experience, Contact */
+.studio-dusk-backdrop {
+  background:
+    radial-gradient(circle at 84% 12%, rgba(145, 175, 202, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 14% 86%, rgba(198, 214, 228, 0.1) 0%, transparent 48%),
+    linear-gradient(165deg, #0b1018 0%, #101824 52%, #090d14 100%);
+}
+
+/* Analog Film Grain Overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* Gentle Portrait Floor Feathers (No Heavy Cropping) */
+.fade-bottom-mask {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 3.5%,
+    #000 8%
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 3.5%,
+    #000 8%
+  );
+}
+
+.fade-bottom-deep {
+  -webkit-mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 14%,
+    #000 30%
+  );
+  mask-image: linear-gradient(
+    to top,
+    transparent 0%,
+    rgba(0, 0, 0, 0.5) 14%,
+    #000 30%
+  );
+}
+
+.photo-mode-cutout {
+  filter: contrast(103%) saturate(95%) drop-shadow(0 24px 36px rgba(10, 15, 22, 0.42));
+  mix-blend-mode: normal;
+}
+
+.photo-mode-mist {
+  filter: grayscale(38%) contrast(110%) brightness(94%);
+  mix-blend-mode: multiply;
+}
+
+.photo-mode-silhouette {
+  filter: grayscale(100%) contrast(170%) brightness(58%) blur(0.6px);
+  mix-blend-mode: multiply;
+}
+
+/* Spinning Vinyl Record */
+.vinyl-rotator {
+  animation: spinVinyl 5.6s linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.is-playing .vinyl-rotator,
+.vinyl-spinning {
+  animation: spinVinyl 5.6s linear infinite;
+  animation-play-state: running;
+}
+
+.vinyl-grooves {
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(255, 255, 255, 0.08) 0%,
+      transparent 33%,
+      rgba(255, 255, 255, 0.06) 33.4%,
+      transparent 34.5%
+    ),
+    repeating-radial-gradient(
+      circle at center,
+      #0d1015 0px,
+      #0d1015 2px,
+      #1b222c 3px,
+      #0c0f14 4.5px
+    );
+  box-shadow:
+    0 28px 65px rgba(8, 12, 18, 0.58),
+    inset 0 0 0 2px rgba(203, 219, 232, 0.18);
+}
+
+.vinyl-sheen {
+  background: conic-gradient(
+    from 32deg at 50% 50%,
+    rgba(220, 234, 246, 0.25) 0deg,
+    rgba(220, 234, 246, 0.02) 34deg,
+    transparent 95deg,
+    rgba(220, 234, 246, 0.15) 180deg,
+    rgba(220, 234, 246, 0.02) 216deg,
+    transparent 310deg,
+    rgba(220, 234, 246, 0.25) 360deg
+  );
+  pointer-events: none;
+}
+
+.vinyl-pulse-ring {
+  animation: pulseRing 2.8s ease-in-out infinite;
+}
+
+/* Smooth Choreography between Cover & About Me — Giant Half-Left Vinyl on About Me */
+.stage-actor {
+  transition:
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 900px) {
+  .cover-copy {
+    position: absolute;
+    left: 4%;
+    top: 48%;
+    width: 32%;
+    max-width: 440px;
+    transform: translate3d(0, -50%, 0);
+    opacity: 1;
+    z-index: 30;
+  }
+
+  .portrait-cutout-wrap {
+    position: absolute;
+    left: 33%;
+    bottom: 0;
+    height: min(76dvh, 660px);
+    width: 42%;
+    max-width: 590px;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    z-index: 22;
+  }
+
+  .vinyl-disc-actor {
+    position: absolute;
+    left: 71%;
+    top: 48%;
+    width: clamp(230px, 21vw, 295px);
+    height: clamp(230px, 21vw, 295px);
+    transform: translate3d(0, -50%, 0) scale(1);
+    z-index: 25;
+  }
+
+  .about-panel {
+    position: absolute;
+    right: 2.5%;
+    top: 1rem;
+    bottom: 1rem;
+    width: min(49%, 650px);
+    transform: translate3d(56px, 0, 0);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 35;
+  }
+
+  .caesar-stage.view-about .cover-copy {
+    transform: translate3d(-64px, -50%, 0);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Half-visible giant vinyl anchored flush to the left viewport edge */
+  .caesar-stage.view-about .vinyl-disc-actor {
+    left: 0;
+    top: 50%;
+    width: clamp(460px, 42vw, 620px);
+    height: clamp(460px, 42vw, 620px);
+    transform: translate3d(-50%, -50%, 0) scale(1);
+    z-index: 26;
+  }
+
+  .caesar-stage.view-about .portrait-cutout-wrap {
+    left: 15.5%;
+    bottom: 0;
+    height: min(70dvh, 585px);
+    width: 34%;
+    transform: translate3d(0, 4px, 0) scale(0.95);
+    opacity: 0.97;
+    z-index: 22;
+  }
+
+  .caesar-stage.view-about .about-panel {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (max-width: 899px) {
+  .caesar-stage.view-about .cover-copy {
+    display: none;
+  }
+  .caesar-stage:not(.view-about) .about-panel {
+    display: none;
+  }
+}
